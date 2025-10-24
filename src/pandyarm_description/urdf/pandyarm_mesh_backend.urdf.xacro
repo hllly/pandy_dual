@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="pandyarm">
+  <xacro:arg name="use_mesh" default="true"/>
+  <xacro:arg name="mesh_pkg" default="$(find pandyarm_description)/meshes"/>
+  <xacro:arg name="backend" default="pandy"/> <!-- pandy | canopen -->
+  <!-- Daran params -->
+  <xacro:arg name="can_interface" default="vcan0"/>
+  <xacro:arg name="global_speed_limit_rpm" default="600.0"/>
+  <xacro:arg name="global_torque_limit_nm" default="10.0"/>
+  <xacro:arg name="global_direction" default="1.0"/>
+  <xacro:arg name="global_zero_offset_deg" default="0.0"/>
+  <!-- CANopen params -->
+  <xacro:arg name="bus_config" default=""/>
+  <xacro:arg name="master_config" default=""/>
+  <xacro:arg name="master_bin" default=""/>
+  <xacro:arg name="sync_period_us" default="1000"/>
+  <xacro:arg name="can_interface_name" default="vcan0"/>
+
+  <material name="grey"><color rgba="0.7 0.7 0.7 1.0"/></material>
+  <xacro:macro name="viscol" params="file size">
+    <visual>
+      <xacro:if value="$(arg use_mesh)"><geometry><mesh filename="${file}" scale="0.001 0.001 0.001"/></geometry></xacro:if>
+      <xacro:unless value="$(arg use_mesh)"><geometry><box size="${size}"/></geometry></xacro:unless>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <xacro:if value="$(arg use_mesh)"><geometry><mesh filename="${file}" scale="0.001 0.001 0.001"/></geometry></xacro:if>
+      <xacro:unless value="$(arg use_mesh)"><geometry><box size="${size}"/></geometry></xacro:unless>
+    </collision>
+  </xacro:macro>
+
+  <link name="base_link"><xacro:viscol file="${mesh_pkg}/base_link_visual.stl" size="0.2 0.2 0.1"/></link>
+  <xacro:macro name="revolute_block" params="name parent child axis mesh size lower upper">
+    <joint name="${name}" type="revolute">
+      <parent link="${parent}"/><child link="${child}"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="${axis}"/>
+      <limit effort="80" velocity="3.5" lower="${lower}" upper="${upper}"/>
+      <dynamics damping="0.1"/>
+    </joint>
+    <link name="${child}"><xacro:viscol file="${mesh}" size="${size}"/></link>
+  </xacro:macro>
+
+  <!-- Loose limits; adjust later -->
+  <xacro:revolute_block name="j1" parent="base_link" child="link1" axis="0 0 1" mesh="${mesh_pkg}/link1_visual.stl" size="0.08 0.08 0.20" lower="-2.967059728" upper="2.967059728"/>
+  <xacro:revolute_block name="j2" parent="link1"   child="link2" axis="0 1 0" mesh="${mesh_pkg}/link2_visual.stl" size="0.07 0.07 0.25" lower="-2.967059728" upper="2.967059728"/>
+  <xacro:revolute_block name="j3" parent="link2"   child="link3" axis="0 1 0" mesh="${mesh_pkg}/link3_visual.stl" size="0.07 0.07 0.25" lower="-2.967059728" upper="2.967059728"/>
+  <xacro:revolute_block name="j4" parent="link3"   child="link4" axis="1 0 0" mesh="${mesh_pkg}/link4_visual.stl" size="0.06 0.06 0.18" lower="-2.967059728" upper="2.967059728"/>
+  <xacro:revolute_block name="j5" parent="link4"   child="link5" axis="0 1 0" mesh="${mesh_pkg}/link5_visual.stl" size="0.06 0.06 0.15" lower="-2.967059728" upper="2.967059728"/>
+  <xacro:revolute_block name="j6" parent="link5"   child="tool0" axis="0 0 1" mesh="${mesh_pkg}/link6_visual.stl" size="0.05 0.05 0.12" lower="-2.967059728" upper="2.967059728"/>
+
+  <!-- Backend switch -->
+  <xacro:if value="${backend == 'pandy'}">
+    <ros2_control name="DaranHW" type="system">
+      <hardware>
+        <plugin>pandy_hardware/DaranSystem</plugin>
+        <param name="can_interface">$(arg can_interface)</param>
+      </hardware>
+      <xacro:macro name="pandy_joint" params="name id dir zero spd tq">
+        <joint name="${name}">
+          <command_interface name="position"/>
+          <state_interface name="position"/><state_interface name="velocity"/><state_interface name="effort"/>
+          <param name="node_id">${id}</param>
+          <param name="direction">${dir}</param>
+          <param name="zero_offset_deg">${zero}</param>
+          <param name="speed_limit_rpm">${spd}</param>
+          <param name="torque_limit_nm">${tq}</param>
+        </joint>
+      </xacro:macro>
+      <xacro:pandy_joint name="j1" id="1" dir="$(arg global_direction)" zero="$(arg global_zero_offset_deg)" spd="$(arg global_speed_limit_rpm)" tq="$(arg global_torque_limit_nm)"/>
+      <xacro:pandy_joint name="j2" id="2" dir="$(arg global_direction)" zero="$(arg global_zero_offset_deg)" spd="$(arg global_speed_limit_rpm)" tq="$(arg global_torque_limit_nm)"/>
+      <xacro:pandy_joint name="j3" id="3" dir="$(arg global_direction)" zero="$(arg global_zero_offset_deg)" spd="$(arg global_speed_limit_rpm)" tq="$(arg global_torque_limit_nm)"/>
+      <xacro:pandy_joint name="j4" id="4" dir="$(arg global_direction)" zero="$(arg global_zero_offset_deg)" spd="$(arg global_speed_limit_rpm)" tq="$(arg global_torque_limit_nm)"/>
+      <xacro:pandy_joint name="j5" id="5" dir="$(arg global_direction)" zero="$(arg global_zero_offset_deg)" spd="$(arg global_speed_limit_rpm)" tq="$(arg global_torque_limit_nm)"/>
+      <xacro:pandy_joint name="j6" id="6" dir="$(arg global_direction)" zero="$(arg global_zero_offset_deg)" spd="$(arg global_speed_limit_rpm)" tq="$(arg global_torque_limit_nm)"/>
+    </ros2_control>
+  </xacro:if>
+
+  <xacro:if value="${backend == 'canopen'}">
+    <ros2_control name="PandyArmHW" type="system">
+      <hardware>
+        <plugin>canopen_ros2_control/CIA402System</plugin>
+        <param name="bus_config">$(arg bus_config)</param>
+        <param name="master_config">$(arg master_config)</param>
+        <param name="master_bin">$(arg master_bin)</param>
+        <param name="can_interface_name">$(arg can_interface_name)</param>
+        <param name="sync_period_us">$(arg sync_period_us)</param>
+      </hardware>
+      <joint name="j1"><command_interface name="position"/><command_interface name="velocity"/><command_interface name="effort"/><state_interface name="position"/><state_interface name="velocity"/><param name="node_id">1</param></joint>
+      <joint name="j2"><command_interface name="position"/><command_interface name="velocity"/><command_interface name="effort"/><state_interface name="position"/><state_interface name="velocity"/><param name="node_id">2</param></joint>
+      <joint name="j3"><command_interface name="position"/><command_interface name="velocity"/><command_interface name="effort"/><state_interface name="position"/><state_interface name="velocity"/><param name="node_id">3</param></joint>
+      <joint name="j4"><command_interface name="position"/><command_interface name="velocity"/><command_interface name="effort"/><state_interface name="position"/><state_interface name="velocity"/><param name="node_id">4</param></joint>
+      <joint name="j5"><command_interface name="position"/><command_interface name="velocity"/><command_interface name="effort"/><state_interface name="position"/><state_interface name="velocity"/><param name="node_id">5</param></joint>
+      <joint name="j6"><command_interface name="position"/><command_interface name="velocity"/><command_interface name="effort"/><state_interface name="position"/><state_interface name="velocity"/><param name="node_id">6</param></joint>
+    </ros2_control>
+  </xacro:if>
+
+</robot>

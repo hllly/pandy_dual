@@ -1,0 +1,7 @@
+<library path="pandy_hardware">
+  <class name="pandy_hardware/DaranSystem"
+         type="pandy_hardware::DaranSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>Daran SocketCAN hardware system</description>
+  </class>
+</library>

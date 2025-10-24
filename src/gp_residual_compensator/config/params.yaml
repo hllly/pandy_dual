@@ -1,0 +1,13 @@
+gp_residual_compensator:
+  ros__parameters:
+    dt: 0.005
+    state_topic: "/joint_states"
+    base_link: "base_link"
+    tip_link: "tool0"
+    tau_topic: ""            # 可选的外部力矩话题
+    sigma_f: 5.0
+    ell: 0.5
+    sigma_n: 0.5
+    max_points: 512
+    train_every: 10
+    viscous: [0.0]          # 长度可与自由度一致或使用单个标量

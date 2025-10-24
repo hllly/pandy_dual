@@ -1,0 +1,26 @@
+spirgrip_controller:
+  ros__parameters:
+    # 几何参数
+    num_tendons: 3
+    radius: 0.010     # 单位：米
+    length: 0.150     # 单位：米
+    tendon_angles_deg: []  # 为空则自动均匀分布
+
+    # 刚度
+    Bx: 0.5           # 单位：Nm^2
+    By: 0.5
+    Bz: 0.02
+
+    # 拉力参数
+    T_min: 1.0        # 单位：牛顿（预拉力/避免松弛）
+    T_max: 30.0       # 单位：牛顿
+
+    # 控制与观测相关参数
+    dt: 0.02
+    mpc_horizon: 5
+    mpc_iters: 5
+    w_tip_pos: 10.0
+    w_tip_rot: 3.0
+    w_kappa: 0.1
+    w_tension: 0.001
+    obs_gain: 0.4

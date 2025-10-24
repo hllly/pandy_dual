@@ -1,0 +1,18 @@
+cbf_safety_filter:
+  ros__parameters:
+    dt: 0.005
+    base_link: "base_link"
+    tip_link: "tool0"
+    gamma0: 20.0
+    gamma1: 10.0
+    margin: 0.02
+    qmin: []
+    qmax: []
+    dqmax: [2.0]
+    qdd_min: [-10.0]
+    qdd_max: [10.0]
+    reg: 0.02
+    iters: 80
+    step: 0.05
+    publish_tau: true
+    obstacles: []

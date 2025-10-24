@@ -1,0 +1,8 @@
+jerk_scurve_planner:
+  ros__parameters:
+    dt: 0.005
+    dof: 6
+    joint_names: ["joint1","joint2","joint3","joint4","joint5","joint6"]
+    vel_limit: [1.5]     # 单位：rad/s 或 m/s
+    acc_limit: [3.0]     # 单位：rad/s^2
+    jerk_limit: [20.0]   # 单位：rad/s^3（用于加加速度/S 曲线或安全检查）

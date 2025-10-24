@@ -1,0 +1,12 @@
+dyn_param_id:
+  ros__parameters:
+    dt: 0.005
+    state_topic: "/joint_states"
+    use_joint_effort: true
+    torque_topic: ""
+    base_link: "base_link"
+    tip_link: "tool0"
+    forgetting: 0.995
+    P0: 10000.0
+    enable_coulomb: true
+    save_path: "/tmp/dyn_id.yaml"

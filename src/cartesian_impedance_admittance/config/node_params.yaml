@@ -1,0 +1,37 @@
+cartesian_impedance_admittance_node:
+  ros__parameters:
+    robot_description: ""   # 建议由 robot_state_publisher 注入
+    base_link: "base_link"
+    tip_link:  "tool0"
+    dt: 0.002
+
+    state_topic: "/joint_states"
+    pose_topic: "/cartesian_target"
+    wrench_topic: "/external_wrench"
+    effort_topic: "/torque_cmd"
+
+    impedance:
+      stiffness: {x: 1000, y: 1000, z: 1000, rx: 50, ry: 50, rz: 50}
+      damping:   {x: 60,   y: 60,   z: 60,   rx: 5,  ry: 5,  rz: 5}
+      integral:  {x: 0,    y: 0,    z: 0,    rx: 0,  ry: 0,  rz: 0}
+      enable_integral: false
+
+    admittance:
+      enable: true
+      mass:      {x: 3, y: 3, z: 3, rx: 0.2, ry: 0.2, rz: 0.2}
+      damping:   {x: 120, y: 120, z: 120, rx: 4, ry: 4, rz: 4}
+      stiffness: {x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0}
+
+    limits:
+      max_pos_err: {x: 0.05, y: 0.05, z: 0.05, rx: 0.2, ry: 0.2, rz: 0.2}
+      max_vel:     {x: 0.5,  y: 0.5,  z: 0.5,  rx: 1.0, ry: 1.0, rz: 1.0}
+      max_wrench:  {x: 50,   y: 50,   z: 50,   rx: 10,  ry: 10,  rz: 10}
+      max_offset:  {x: 0.1,  y: 0.1,  z: 0.1,  rx: 0.5, ry: 0.5, rz: 0.5}
+
+    nullspace:
+      q_des: [0,0,0,0,0,0]
+      kp: 5.0
+      kd: 0.2
+      damping_lambda: 0.01
+
+    torque_limit: 200.0

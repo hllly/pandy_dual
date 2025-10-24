@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>cartesian_impedance_admittance</name>
+  <version>0.1.0</version>
+  <description>Cartesian Impedance + Admittance controller (node + ros2_control plugin) with 6D diagonal gains, wrench LPF, nullspace posture, gravity compensation.</description>
+  <maintainer email="1757853547@qq.com">hll & pj</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>rclcpp_action</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>trajectory_msgs</depend>
+  <depend>control_msgs</depend>
+  <depend>kdl_parser</depend>
+  <depend>orocos_kdl</depend>
+  <depend>urdf</depend>
+  <depend>pluginlib</depend>
+  <depend>controller_interface</depend>
+  <depend>hardware_interface</depend>
+  <depend>eigen3_cmake_module</depend>
+  <depend>Eigen3</depend>
+
+  <export>
+    <controller_interface plugin="${prefix}/resource/cartesian_impedance_admittance_plugin.xml"/>
+  </export>
+</package>

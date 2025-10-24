@@ -1,0 +1,13 @@
+sensor_fusion_ukf_smoother:
+  ros__parameters:
+    dt: 0.005
+    state_topic: "/joint_states"
+    base_link: "base_link"
+    tip_link: "tool0"
+    q_var: 1.0e-5
+    dq_var: 1.0e-3
+    meas_q_var: 1.0e-4
+    meas_dq_var: 1.0e-3
+    vision_var_pos: 1.0e-4
+    vision_var_rot: 1.0e-3
+    lag_steps: 10

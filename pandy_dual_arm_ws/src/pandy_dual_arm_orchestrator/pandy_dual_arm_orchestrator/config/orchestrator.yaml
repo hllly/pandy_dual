@@ -1,0 +1,6 @@
+# 编排器默认配置（可在启动时覆盖）
+timeout_sec: 90.0
+time_align_mode: delay   # 可选：now 或 delay
+time_align_delay_sec: 0.02
+max_joint_velocity: 1.0  # 单位：rad/s
+enable_velocity_scale_topic: true

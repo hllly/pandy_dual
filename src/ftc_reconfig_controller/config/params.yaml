@@ -1,0 +1,13 @@
+ftc_reconfig_controller:
+  ros__parameters:
+    dt: 0.005
+    base_link: "base_link"
+    tip_link: "tool0"
+    Kp: [150,150,150, 8,8,8]
+    Kd: [25,25,25, 2.5,2.5,2.5]
+    tau_limit: [50.0]
+    joint_health: [1.0]   # 可在线话题 joint_health_in 覆盖（0~1）
+    use_ft: false
+    ft_topic: "/ft_sensor"
+    soften_on_contact: true
+    contact_limit: 35.0

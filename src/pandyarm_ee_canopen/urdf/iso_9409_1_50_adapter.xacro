@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="iso_9409_1_50_adapter">
+  <xacro:macro name="iso50_adapter" params="parent_link:=tool0 child_link:=ee_adapter origin_xyz:='0 0 0' origin_rpy:='0 0 0'">
+    <link name="${child_link}">
+      <visual><geometry><cylinder radius="0.04" length="0.02"/></geometry></visual>
+    </link>
+    <joint name="${parent_link}_to_${child_link}" type="fixed">
+      <parent link="${parent_link}"/><child link="${child_link}"/>
+      <origin xyz="${origin_xyz}" rpy="${origin_rpy}"/>
+    </joint>
+  </xacro:macro>
+</robot>

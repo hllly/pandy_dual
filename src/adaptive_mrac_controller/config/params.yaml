@@ -1,0 +1,10 @@
+adaptive_mrac_controller:
+  ros__parameters:
+    dt: 0.005
+    base_link: "base_link"
+    tip_link: "tool0"
+    state_topic: "/joint_states"
+    torque_topic: "/adaptive_mrac_controller/torque_cmd"
+    viscous: [0.0]
+    torque_limit: [50.0]
+    # 更多参数说明请参考 README

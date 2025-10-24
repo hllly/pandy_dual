@@ -1,0 +1,12 @@
+cosserat_mpc_controller:
+  ros__parameters:
+    dt: 0.01
+    seg_N: 6
+    length: 0.6
+    kappa_limit: 8.0
+    u_rate_limit: 40.0
+    lambda_reg: 1.0e-3
+    w_pos: 10.0
+    w_rot: 5.0
+    use_nonconst: true
+    obs_alpha: 0.3

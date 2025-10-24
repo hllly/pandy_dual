@@ -1,0 +1,5 @@
+# 作者: pj（联系: 1757853547@qq.com）
+uint8 node_id
+float32 torque_nm       # 目标关节力矩（单位 Nm）
+---
+bool ok

@@ -1,0 +1,24 @@
+<?xml version="1.0" ?>
+<robot name="pandyarm">
+  <virtual_joint name="fixed_base" type="fixed" parent_frame="world" child_link="base_link"/>
+  <group name="manipulator"><chain base_link="base_link" tip_link="tool0"/></group>
+  <group_state name="home" group="manipulator">
+    <joint name="j1" value="0.0"/><joint name="j2" value="0.0"/><joint name="j3" value="0.0"/>
+    <joint name="j4" value="0.0"/><joint name="j5" value="0.0"/><joint name="j6" value="0.0"/>
+  </group_state>
+  <!-- Expanded ACM seed -->
+  <disable_collisions link1="base_link" link2="link1" reason="Adjacent"/>
+  <disable_collisions link1="link1" link2="link2" reason="Adjacent"/>
+  <disable_collisions link1="link2" link2="link3" reason="Adjacent"/>
+  <disable_collisions link1="link3" link2="link4" reason="Adjacent"/>
+  <disable_collisions link1="link4" link2="link5" reason="Adjacent"/>
+  <disable_collisions link1="link5" link2="tool0" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="link2" reason="Near"/>
+  <disable_collisions link1="base_link" link2="link3" reason="Near"/>
+  <disable_collisions link1="link1" link2="link3" reason="Near"/>
+  <disable_collisions link1="link1" link2="link4" reason="Near"/>
+  <disable_collisions link1="link2" link2="link4" reason="Near"/>
+  <disable_collisions link1="link2" link2="link5" reason="Near"/>
+  <disable_collisions link1="link3" link2="link5" reason="Near"/>
+  <disable_collisions link1="link4" link2="tool0" reason="Near"/>
+</robot>

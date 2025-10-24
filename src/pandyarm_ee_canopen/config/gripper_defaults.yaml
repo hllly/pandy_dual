@@ -1,0 +1,8 @@
+can_interface: can0
+node_id: 7
+min_width_m: 0.0
+max_width_m: 0.085
+counts_per_meter: 100000.0
+profile_velocity_counts_s: 15000.0
+profile_accel_counts_s2:    60000.0
+profile_decel_counts_s2:    60000.0

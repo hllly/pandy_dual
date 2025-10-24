@@ -1,0 +1,16 @@
+economic_mpc_controller:
+  ros__parameters:
+    dt: 0.01
+    base_link: "base_link"
+    tip_link: "tool0"
+    state_topic: "/joint_states"
+    torque_topic: "/economic_mpc_controller/torque_cmd"
+    viscous: [0.0]
+    torque_limit: [50.0]
+    q_min: [-3.14]
+    q_max: [ 3.14]
+    dq_min: [-2.0]
+    dq_max: [ 2.0]
+    u_min: [-5.0]
+    u_max: [ 5.0]
+    # 更多控制器特有参数请参考 README

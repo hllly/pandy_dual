@@ -1,0 +1,16 @@
+moveit_speed_scaling_planner:
+  ros__parameters:
+    group_name: "manipulator"
+    ee_link: ""
+    base_frame: "world"
+
+    # 规划阶段的基础时间参数化限制（TOTG）
+    plan_velocity_scale: 0.8
+    plan_accel_scale: 0.6
+
+    # 在线速度缩放
+    online_vmin: 0.15   # 遇到障碍时的最小速度比例（0~1）
+    d_slow: 0.20        # 最小距离小于 20 cm 时开始降速
+    d_stop: 0.05        # 距离小于 5 cm 时停住（保持）
+    stream_dt: 0.02     # 流式更新周期（秒）
+    window_points: 50   # 单个窗口内的轨迹点数

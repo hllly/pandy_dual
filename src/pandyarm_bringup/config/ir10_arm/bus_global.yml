@@ -1,0 +1,27 @@
+options:
+  dcf_path: "@BUS_CONFIG_PATH@"
+master:
+  node_id: 127
+  driver: "ros2_canopen::MasterDriver"
+  package: "canopen_master_driver"
+  sync_period: 1000
+  start: true
+  start_nodes: true
+  heartbeat_producer: 50
+  heartbeat_consumer: true
+defaults:
+  enable_lazy_load: false
+  heartbeat_producer: 100
+nodes:
+  - j1:
+      node_id: 1
+  - j2:
+      node_id: 2
+  - j3:
+      node_id: 3
+  - j4:
+      node_id: 4
+  - j5:
+      node_id: 5
+  - j6:
+      node_id: 6

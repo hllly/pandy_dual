@@ -1,0 +1,12 @@
+# 示例配置：AprilTag -> TCP 目标 -> MoveIt 规划
+tag_frame: "tag_0"         # apriltag_ros 发布的 TF 帧（例如 tag_0 或 tag36h11:0）
+base_frame: "base_link"    # 机器人基座
+tcp_frame: "tool0"         # MoveIt 使用的末端坐标系
+# 靠近策略：先将 TCP 放到标签坐标，沿标签 +Z 偏移 approach_m，再旋转到 TCP -Z 对齐标签 +Z
+approach_m: 0.10           # 沿标签 +Z 的靠近距离（米）
+retreat_m:  0.10           # 到达目标后的后撤距离
+yaw_deg:    0.0            # 围绕标签 +Z 的额外偏航角（度）
+pitch_deg:  180.0          # 额外俯仰角（度），使 TCP -Z 对齐标签 +Z
+roll_deg:   0.0            # 额外滚转角（度）
+velocity_scaling: 0.3
+accel_scaling:    0.3

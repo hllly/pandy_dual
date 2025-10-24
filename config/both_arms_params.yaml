@@ -1,0 +1,16 @@
+left:
+  joint_names: [left_joint_1,left_joint_2,left_joint_3,left_joint_4,left_joint_5,left_joint_6]
+  eef_link: left_tool0
+  base_link: left_base
+right:
+  joint_names: [right_joint_1,right_joint_2,right_joint_3,right_joint_4,right_joint_5,right_joint_6]
+  eef_link: right_tool0
+  base_link: right_base
+
+disabled_collisions:
+  - [left_tool0, right_tool0]
+  - [left_base, right_base]
+
+mutual_exclusion_zones:
+  min_ee_distance_m: 0.25
+  slowdown_distance_m: 0.40

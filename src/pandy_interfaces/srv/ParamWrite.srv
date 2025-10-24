@@ -1,0 +1,12 @@
+# 作者: pj（联系: 1757853547@qq.com）
+uint8 node_id
+uint16 address
+uint16 data_type  # 数据类型：0=float32，1=u16，2=s16，3=u32，4=s32
+# 值字段（单选其一）
+float32 f32
+int32 s32
+uint32 u32
+int16 s16
+uint16 u16
+---
+bool ok

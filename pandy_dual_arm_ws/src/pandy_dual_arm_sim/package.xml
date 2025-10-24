@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>pandy_dual_arm_sim</name>
+  <version>1.0.0</version>
+  <description>Ignition Gazebo stub bringup for dual arms (replace placeholders with real URDF and plugins).</description>
+  <maintainer email="you@example.com">you</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

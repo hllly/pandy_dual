@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>pandy_dual_arm_scenarios</name>
+  <version>0.1.0</version>
+  <description>Dual-arm behavior templates: handover, twist, co-carry.</description>
+  <maintainer email="1757853547@qq.com">hl</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <depend>rclpy</depend>
+  <depend>rclpy_action</depend>
+  <depend>trajectory_msgs</depend>
+  <depend>pandy_dual_arm_msgs</depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

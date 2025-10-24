@@ -1,0 +1,15 @@
+anomaly_bocpd_monitor:
+  ros__parameters:
+    dt: 0.01
+    mode: "model"          # 可选："model" 或 "external"
+    residual_dim: 6
+    Rmax: 200
+    lambda_h: 200.0        # 危险率参数（期望段长）
+    mu0: 0.0
+    kappa0: 0.001
+    alpha0: 1.0
+    beta0: 1.0
+    use_model_residual: true
+    base_link: "base_link"
+    tip_link: "tool0"
+    tau_topic: "torque_cmd"

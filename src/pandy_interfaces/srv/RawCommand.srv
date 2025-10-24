@@ -1,0 +1,6 @@
+# 作者: pj（联系: 1757853547@qq.com）
+uint8 node_id
+uint8 cmd_id
+uint8[8] payload
+---
+bool ok

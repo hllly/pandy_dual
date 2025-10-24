@@ -1,0 +1,16 @@
+feedback_linearization_controller:
+  ros__parameters:
+    dt: 0.005
+    base_link: "base_link"
+    tip_link: "tool0"
+    state_topic: "/joint_states"
+    torque_topic: "/feedback_linearization_controller/torque_cmd"
+    # 增益（可统一设置或按关节配置）
+    kp: [80.0]
+    kd: [16.0]
+    ki: [0.0]
+    viscous: [0.0]
+    torque_limit: [50.0]
+    use_integral: false
+    integrator_limit: 5.0
+    # 其余控制器特有参数在节点内部声明

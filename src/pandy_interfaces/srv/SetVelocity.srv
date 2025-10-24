@@ -1,0 +1,5 @@
+# 作者: pj（联系: 1757853547@qq.com）
+uint8 node_id
+float32 velocity_rads   # 目标关节角速度（单位 rad/s）
+---
+bool ok

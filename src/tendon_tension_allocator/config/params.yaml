@@ -1,0 +1,13 @@
+tendon_tension_allocator:
+  ros__parameters:
+    dt: 0.01
+    m: 12      # 例如 N=6 段时，y_des=[ky,kz]*6，总维度为 12
+    n: 8       # 腱的数量
+    reg: 1.0e-3
+    step: 0.2
+    iters: 60
+    # 默认张力范围（牛顿）
+    tmin: [5.0]
+    tmax: [60.0]
+    # m×n 的映射矩阵，按行主序；缺省时默认近似单位阵
+    A: []

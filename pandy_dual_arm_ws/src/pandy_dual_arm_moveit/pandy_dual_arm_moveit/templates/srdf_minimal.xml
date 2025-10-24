@@ -1,0 +1,12 @@
+<robot name="both_arms">
+  <group name="left_arm">
+    <!-- JOINTS_LEFT -->
+  </group>
+  <group name="right_arm">
+    <!-- JOINTS_RIGHT -->
+  </group>
+  <group name="both_arms">
+    <!-- Example: placeholder -->
+  </group>
+  <!-- DISABLE_COLLS -->
+</robot>

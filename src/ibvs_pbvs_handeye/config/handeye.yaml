@@ -1,0 +1,11 @@
+handeye_node:
+  ros__parameters:
+    image_topic: "/camera/color/image_rect"
+    camera_info_topic: "/camera/color/camera_info"
+    aruco:
+      dictionary: "DICT_4X4_50"
+      marker_length: 0.04
+    base_link: "base_link"
+    ee_link: "tool0"
+    target_frame: "handeye_target"
+    save_yaml: "handeye_result.yaml"

@@ -1,0 +1,23 @@
+nmpc_cbf_node:
+  ros__parameters:
+    robot_description: ""   # 由 robot_state_publisher 注入
+    base_link: "base_link"
+    tip_link:  "tool0"
+    dt: 0.01
+    state_topic: "/joint_states"
+    traj_topic: "/joint_trajectory"
+
+    horizon_N: 20
+    enable_cbf: true
+    cbf_alpha: 5.0
+
+    weights:
+      q:  [2.0]     # 支持标量或逐关节
+      qf: [20.0]
+      r:  [0.1]
+
+    limits:
+      q_min: [-3.14]
+      q_max: [ 3.14]
+      u_min: [-0.8]   # 关节速度限幅（硬约束）
+      u_max: [ 0.8]

@@ -1,0 +1,7 @@
+<library path="cart_imp_controller">
+  <class name="cartesian_impedance_admittance/Controller"
+         type="cia::CartesianImpController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>Effort-space controller implementing Cartesian Impedance + Admittance (6D) with nullspace posture control.</description>
+  </class>
+</library>

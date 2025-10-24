@@ -1,0 +1,6 @@
+# 作者: pj（联系: 1757853547@qq.com）
+uint8 node_id   # 0 表示广播，其他取值 1..63
+uint32 order_num
+uint16 order_flag
+---
+bool ok

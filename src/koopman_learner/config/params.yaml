@@ -1,0 +1,9 @@
+koopman_learner:
+  ros__parameters:
+    dt: 0.01
+    state_topic: "/joint_states"
+    base_link: "base_link"
+    tip_link: "tool0"
+    use_control: true
+    lambda_reg: 1.0e-6
+    window: 200

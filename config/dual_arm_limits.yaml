@@ -1,0 +1,6 @@
+left_arm:
+  max_joint_velocity: 1.0
+  max_joint_acceleration: 2.0
+right_arm:
+  max_joint_velocity: 1.0
+  max_joint_acceleration: 2.0

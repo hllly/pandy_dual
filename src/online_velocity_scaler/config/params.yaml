@@ -1,0 +1,10 @@
+online_velocity_scaler:
+  ros__parameters:
+    dt: 0.005
+    dof: 6
+    joint_names: ["joint1","joint2","joint3","joint4","joint5","joint6"]
+    vel_limit: [1.5]
+    acc_limit: [3.0]
+    jerk_limit: [20.0]
+    min_scale: 0.1
+    safe_dist: 0.2

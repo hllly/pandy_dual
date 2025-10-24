@@ -1,0 +1,18 @@
+ibvs_pbvs_node:
+  ros__parameters:
+    image_topic: "/camera/color/image_rect"
+    camera_info_topic: "/camera/color/camera_info"
+    aruco:
+      dictionary: "DICT_4X4_50"
+      marker_length: 0.04
+    target_id: 0
+    mode: "IBVS"         # 可设为 "PBVS"
+    lambda: 0.8
+    lambda_rot: 0.8
+    base_link: "base_link"
+    ee_link: "tool0"
+    publish_joint_velocity: false
+    robot_description: ""
+    handeye_yaml: ""     # 例如 /path/to/handeye_result.yaml（tx,ty,tz,rx,ry,rz 为角轴形式）
+    # 伺服收敛时标记在相机坐标系下的期望姿态
+    desired_pose_cam_frame: [0.0, 0.0, 0.30, 0.0, 0.0, 0.0]  # 保持在前方 30 cm，并与坐标系对齐

@@ -1,0 +1,23 @@
+# 用于 ros2_control 控制器管理器加载本插件
+controller_manager:
+  ros__parameters:
+    update_rate: 500  # 单位：Hz
+
+    invdyn_controller:
+      type: invdyn_pd_ruckig/Controller
+
+invdyn_controller:
+  ros__parameters:
+    robot_description: ""  # 建议从 robot_state_publisher 注入
+    base_link: "base_link"
+    tip_link:  "tool0"
+    dt: 0.002
+
+    max_velocity:     [1.5, 1.5, 1.5, 2.0, 2.5, 3.0]
+    max_acceleration: [5.0, 5.0, 5.0, 8.0, 10.0, 12.0]
+    max_jerk:         [50.0, 50.0, 50.0, 80.0, 100.0, 120.0]
+
+    kp: [50, 50, 50, 30, 20, 10]
+    kd: [2.0, 2.0, 2.0, 1.2, 0.8, 0.5]
+
+    torque_limit: [120, 120, 120, 40, 25, 20]

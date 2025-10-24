@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>pandy_hardware</name>
+  <version>0.2.0</version>
+  <description>Custom SocketCAN hardware interface for Daran integrated joints.</description>
+  <maintainer email="you@example.com">You</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>hardware_interface</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>pandy_interfaces</depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+    <hardware_interface plugin="${prefix}/pandy_hardware_plugin.xml"/>
+  </export>
+</package>

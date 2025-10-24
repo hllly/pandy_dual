@@ -1,0 +1,13 @@
+# 目标
+trajectory_msgs/JointTrajectory left
+trajectory_msgs/JointTrajectory right
+bool wait
+---
+# 结果
+bool success
+string message
+---
+# 反馈
+builtin_interfaces/Duration elapsed
+float32 progress_left
+float32 progress_right

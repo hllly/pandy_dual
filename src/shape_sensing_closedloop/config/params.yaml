@@ -1,0 +1,9 @@
+shape_sensing_closedloop:
+  ros__parameters:
+    dt: 0.01
+    seg_N: 6
+    length: 0.6
+    alpha_fuse: 0.6
+    beta_vision: 0.2
+    meas_dim: 18   # 默认每段3路测量，N=6 -> 18
+    H: []          # (2N x M) 展平，若留空则用单位近似

@@ -1,0 +1,13 @@
+phri_impedance_controller:
+  ros__parameters:
+    dt: 0.002
+    base_link: "base_link"
+    tip_link: "tool0"
+    Kp: [200,200,200, 10,10,10]
+    Kd: [30,30,30, 3,3,3]
+    force_limit: [30,30,30, 8,8,8]
+    torque_limit: [50.0]
+    use_wrench: false
+    wrench_topic: "/ft_sensor"
+    posture_kp: 2.0
+    posture_kd: 0.2
